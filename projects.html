@@ -31,9 +31,21 @@
 <article id="memory"><small>05 &nbsp; / &nbsp; Efficient pretraining</small><h2>Memory-efficient pathology pretraining</h2>
 <figure class="model"><button type="button" aria-label="Enlarge figure 5"><img src="memory.svg" width="1100" height="460" style="height:auto" alt="Comparison of two Gram loss implementations."></button><figcaption><strong>Figure 5.</strong> Standard and memory-efficient Gram loss.</figcaption></figure>
 <h3>My contribution</h3><p>I compared full pretraining runs using peak GPU memory and downstream classification and segmentation scores.</p>
-<h3>Results</h3><p>Peak GPU memory fell under matched training settings.</p><h4>Downstream evaluation</h4><p>We also evaluated the models from separate full training runs with the same effective global batch size.</p><details style="margin-bottom:1em"><summary>Downstream benchmarks</summary>
-<p><strong>Patch classification.</strong> We trained linear classifiers on BACH, BRACS, BRACS3, BreaKHis, CRC-HE-7K and HunCRC. The table reports test accuracy, macro F1 and macro AUC averaged equally across the six tasks.</p>
+<h3>Results</h3>
+<p>With the same batch size and gradient accumulation, the memory-efficient implementation reduced peak allocated GPU memory by <strong>38.02 GiB (78.72%)</strong> through iteration 27,000.</p>
+<table class="metrics"><thead><tr><th scope="col">Metric</th><th scope="col">Gram-loss</th><th scope="col">Gram-loss<br>(memory-efficient)</th></tr></thead><tbody>
+<tr><th scope="row">Batch per GPU</th><td>4</td><td>4</td></tr>
+<tr><th scope="row">Gradient accumulation steps</th><td>4</td><td>4</td></tr>
+<tr><th scope="row">Peak allocated memory</th><td>48.30 GiB</td><td><strong>10.28 GiB</strong></td></tr>
+</tbody></table>
+<p style="margin-top:1em">Both runs used 4 GPUs. The effective global batch size (BS) was <strong>4 GPUs × 4 samples per GPU × 4 accumulation steps = 64 samples per optimizer update</strong>. Memory figures refer to the peak PyTorch allocation in the logging process.</p>
+<h4>Downstream evaluation</h4>
+<p>In separate full training runs, both implementations achieved similar mean classification accuracy and segmentation mPQ. Mean macro F1 and macro AUC were slightly lower with the memory-efficient version.</p>
+<details style="margin-bottom:1em"><summary>Downstream benchmarks</summary>
+<p>Both full runs used the same effective batch size. Gram-loss used 4 × 4 × 4 = 64, while the memory-efficient version used 4 × 16 × 1 = 64 (GPUs × samples per GPU × accumulation steps).</p>
+
+<p><strong>Patch classification.</strong> We trained linear classifiers on BACH, BRACS, BRACS3, BreaKHis, CRC-HE-7K and HunCRC. We averaged test accuracy, macro F1 and macro AUC equally across the six tasks.</p>
 <p><strong>Nuclear instance segmentation.</strong> We evaluated both models on PanNuke using five-fold cross-validation. For each fold, we selected the model on the validation set and measured mPQ on the held-out test set.</p>
-</details><table class="metrics"><thead><tr><th>Evaluation</th><th>Metric</th><th>Comparison</th></tr></thead><tbody><tr><th>Pretraining</th><td>Peak GPU memory</td><td>Lower</td></tr><tr><th>Classification</th><td>Mean accuracy</td><td>Similar</td></tr><tr><th>Segmentation</th><td>Mean mPQ</td><td>Similar</td></tr></tbody></table>
+</details>
 <h3>Research output</h3><p>Patent application · Internal approval received · Formal acceptance pending</p></article><dialog id="zoom"><form method="dialog"><button>Close ×</button></form><div><img alt="Model overview"></div><p class="zoom-caption"></p></dialog><script defer src="models.js"></script></main></div>
 <footer><div>© 2026 Yixiao Wang</div></footer></body></html>
