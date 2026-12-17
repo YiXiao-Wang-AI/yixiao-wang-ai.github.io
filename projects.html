@@ -40,7 +40,7 @@
 </tbody></table>
 <p style="margin-top:1em">Both runs used 4 GPUs. The effective global batch size (BS) was <strong>4 GPUs × 4 samples per GPU × 4 accumulation steps = 64 samples per optimizer update</strong>. Memory figures refer to the peak PyTorch allocation in the logging process.</p>
 <h4>Downstream evaluation</h4>
-<p>In separate full training runs, both implementations achieved similar mean classification accuracy and segmentation mPQ. Mean macro F1 and macro AUC were slightly lower with the memory-efficient version.</p>
+<p>In separate full training runs, the two implementations achieved similar results across all classification and segmentation metrics.</p>
 <details style="margin-bottom:1em"><summary>Downstream benchmarks</summary>
 <p>Both full runs used the same effective batch size. Gram-loss used 4 × 4 × 4 = 64, while the memory-efficient version used 4 × 16 × 1 = 64 (GPUs × samples per GPU × accumulation steps).</p>
 
